@@ -16,7 +16,9 @@ class ReportExporter:
             with output_path.open("w", encoding="utf-8") as file:
                 json.dump(rows, file, indent=2)
         except OSError as err:
-            raise DevPulseError() from err
+            raise DevPulseError(
+                f"Failed to write JSON to {output_path}: {err}"
+            ) from err
         return output_path
 
     def export_csv(self, results: list[RepoPulse], output_path: Path) -> Path:
@@ -30,7 +32,9 @@ class ReportExporter:
                 writer.writeheader()
                 writer.writerows(rows)
         except OSError as err:
-            raise DevPulseError() from err
+            raise DevPulseError(
+                f"Failed to write CSV to {output_path}: {err}"
+            ) from err
 
         return output_path
 
