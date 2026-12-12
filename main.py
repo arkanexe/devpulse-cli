@@ -14,6 +14,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+
 def parse_arg() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="DevPulse CLI Tool For Checking Your Repo Health"
@@ -21,6 +22,7 @@ def parse_arg() -> argparse.Namespace:
     parser.add_argument("repos", nargs="+")
     parser.add_argument("--format", choices=["csv", "json"], default="json")
     parser.add_argument("--output", default=None)
+    parser.add_argument("--sort", choices=["stars", "issues", "recent"], default=None)
 
     return parser.parse_args()
 
@@ -51,8 +53,18 @@ def main() -> int:
     if not results:
         logger.error("Results Not Found")
         return 1
+
+    if args.sort == "stars":
+        results = sorted(results, key=lambda s: s.stars, reverse=True)
+    elif args.sort == "recent":
+        results = sorted(results, key=lambda s: s.days_since_push, reverse=False)
+    elif args.sort == "issues":
+        results = sorted(results, key=lambda result: result.open_issues, reverse=True)
+
     for pulse in results:
-        print(f"{pulse.repo} | {pulse.language} | Stars: {pulse.stars} | Issues: {pulse.open_issues} | Last Push: {pulse.days_since_push}d ago | {pulse.status}")
+        print(
+            f"{pulse.repo} | {pulse.language} | Stars: {pulse.stars} | Issues: {pulse.open_issues} | Last Push: {pulse.days_since_push}d ago | {pulse.status}"
+        )
 
     output_path = Path(args.output or f"exports/devpulse.{args.format}")
     exporter = ReportExporter()

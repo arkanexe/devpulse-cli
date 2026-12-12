@@ -18,9 +18,12 @@ class DevPulseError(Exception):
 
 
 class RepoNotFoundError(DevPulseError):
-    pass
+
+    def __init__(self, repo_name:str) -> None:
+        self.repo = repo_name
+        message = f"{self.repo} Repo Not Found"
+        super().__init__(message)
 
 
 class RateLimitError(DevPulseError):
     pass
-

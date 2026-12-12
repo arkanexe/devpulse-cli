@@ -44,6 +44,9 @@ python main.py tiangolo/fastapi psf/requests
 # Export CSV to a custom path
 python main.py tiangolo/fastapi pallets/flask --format csv --output exports/frameworks.csv
 
+# Sort results by stars, issues, or most recent push
+python main.py pallets/flask tiangolo/fastapi --sort recent
+
 # Mix valid and missing repos (warns on 404, still exports valid results)
 python main.py tiangolo/fastapi fakeowner/does-not-exist-999 --format json --output exports/mixed.json
 ```

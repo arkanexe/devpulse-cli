@@ -42,7 +42,7 @@ class GitHubClient:
         code = response.status_code
 
         if code == 404:
-            raise RepoNotFoundError("Repo Not Found")
+            raise RepoNotFoundError(repo_name)
         if code in (403, 429):
             raise RateLimitError("Rate limit hit")
         if code == 401:
